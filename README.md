@@ -1,4 +1,4 @@
-![Skillgrah — Skills at Your Home](assets/skillgrah-banner.svg)
+![Skillgrah — Skills at Your Home](assets/skillgrah-banner.webp)
 
 # Skillgrah
 
@@ -16,8 +16,6 @@ Starting in **Indore, Madhya Pradesh, India**, our aim is to make useful, real-w
 - **Build trust** — Develop clear standards for trainer onboarding, reviews, privacy and learner safety.
 
 ## Areas of learning
-
-![Skillgrah learning areas](assets/learning-areas.svg)
 
 - Technology & Computers
 - Creative & Design
