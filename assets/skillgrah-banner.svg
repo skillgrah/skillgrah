@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">Skillgrah — Skills at Your Home</title>
+<desc id="desc">Dark cinematic banner with a glowing horizon, abstract learning network and Skillgrah wordmark.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07090d"/><stop offset=".58" stop-color="#111923"/><stop offset="1" stop-color="#25180f"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#e8a66c" stop-opacity=".34"/><stop offset="1" stop-color="#e8a66c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gold" x2="1"><stop stop-color="#f4d2a9"/><stop offset="1" stop-color="#c7834e"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#d4dbe3" stroke-opacity=".055"/></pattern>
+</defs>
+<rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+<rect width="1200" height="360" rx="24" fill="url(#grid)"/>
+<ellipse cx="925" cy="275" rx="420" ry="190" fill="url(#glow)"/>
+<path d="M0 282 Q145 235 270 270 T520 262 T770 265 T1000 246 T1200 270 V360 H0Z" fill="#080b10"/>
+<path d="M0 286 Q145 239 270 274 T520 266 T770 269 T1000 250 T1200 274" fill="none" stroke="#d59a67" stroke-opacity=".45" stroke-width="2"/>
+<g fill="none" stroke="url(#gold)" stroke-width="2" opacity=".78">
+  <circle cx="930" cy="125" r="76"/><circle cx="930" cy="125" r="108" stroke-opacity=".3"/>
+  <path d="M825 125H1035M930 20V230M855 50L1005 200M1005 50L855 200" stroke-opacity=".22"/>
+  <path d="M825 125L870 78L930 125L990 72L1035 125" stroke-width="1.5"/>
+</g>
+<g fill="#f3c79b"><circle cx="825" cy="125" r="5"/><circle cx="1035" cy="125" r="5"/><circle cx="930" cy="20" r="5"/><circle cx="930" cy="230" r="5"/></g>
+<g transform="translate(78 93)">
+  <path d="M0 28L38 0H72L34 30L72 60L38 88L0 60L34 30Z" fill="url(#gold)"/>
+  <text x="98" y="47" fill="#f7f4ef" font-family="Inter,Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="1">SKILLGRAH</text>
+  <text x="101" y="82" fill="#d8c9bc" font-family="Inter,Arial,sans-serif" font-size="16" letter-spacing="8">SKILLS AT YOUR HOME</text>
+</g>
+<text x="80" y="238" fill="#f4eee8" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="500">Discover skills. Learn from people. Build what’s next.</text>
+<text x="80" y="276" fill="#c4cbd3" font-family="Inter,Arial,sans-serif" font-size="17" letter-spacing="2">A SKILL-LEARNING PLATFORM · INDORE, INDIA</text>
+<path d="M80 310H360" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+</svg>
