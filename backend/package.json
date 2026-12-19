@@ -1,0 +1,8 @@
+{
+  "name": "skillgrah-frontend-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optional DOM contract tests; Node is not required to run Skillgrah.",
+  "scripts": {"test": "node --test tests-js/*.test.js"},
+  "devDependencies": {"jsdom": "^26.1.0"}
+}

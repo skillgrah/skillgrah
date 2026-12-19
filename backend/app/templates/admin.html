@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | Skillgrah</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/skillgrah-app-icon-180.png"><link rel="manifest" href="/assets/site.webmanifest"><meta name="theme-color" content="#211f44">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <a class="skip" href="#admin-main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="admin-brand" href="{{ url_for('admin.dashboard') }}"><img src="/assets/brand/skillgrah-horizontal.png" alt="Skillgrah — Skills at Your Home"><span>Administration</span></a>
+      {% if admin %}
+      <nav aria-label="Admin navigation">
+        <ul class="admin-nav">
+          <li><a href="{{ url_for('admin.dashboard') }}">Overview</a></li>
+          <li><a href="{{ url_for('admin.enquiries') }}">Enquiries</a></li>
+          <li><a href="{{ url_for('admin.applications') }}">Applications</a></li>
+          <li><a href="{{ url_for('admin.catalog') }}">Catalogue</a></li>
+          <li><form method="post" action="{{ url_for('admin.logout') }}" class="inline-form"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn gold" type="submit">Log out</button></form></li>
+        </ul>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main id="admin-main" class="sec">
+    <div class="wrap admin-content">
+      {% for m in get_flashed_messages() %}<p class="note" role="status" aria-live="polite">{{ m }}</p>{% endfor %}
+      {% if view == 'login' %}
+        <h1>Admin login</h1>
+        <form method="post" class="admin-form-section">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label>Email<input name="email" type="email" required autocomplete="username"></label>
+          <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+      {% elif view == 'dashboard' %}
+        <h1>Overview</h1>
+        <div class="grid">{% for k,v in stats.items() %}<article class="card"><h2>{{ v }}</h2>{{ k }}</article>{% endfor %}</div>
+        <h2>Recent enquiry activity</h2>
+        {% for r in recent %}<p>{{ r.created_at }}: {{ r.ref }} {{ r.old_status or 'created' }} to {{ r.new_status }}</p>{% else %}<p>No activity yet.</p>{% endfor %}
+      {% elif view == 'enquiries' %}
+        <h1>Learner enquiries</h1>
+        <p>{% for s in ENQ %}<a class="tag" href="?status={{ s }}">{{ s }}</a>{% endfor %}<a class="tag" href="{{ url_for('admin.enquiries') }}">All</a></p>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">Skill / learner</th><th scope="col">Contact &amp; details</th><th scope="col">Status</th><th scope="col">Update</th></tr></thead><tbody>
+        {% for e in rows %}<tr><td><strong>{{ e.title }}</strong><br>{{ e.learner_name }}<br><small>Ref {{ e.ref }}</small></td><td>{{ e.contact }}<br>{{ e.preferred_format }} · {{ e.location or 'Location not given' }}<br><small>{{ e.created_at }}</small><p>{{ e.message or '' }}</p></td><td><span class="status-badge {{ e.status }}">{{ e.status }}</span></td><td><form method="post" action="{{ url_for('admin.enquiry_status', i=e.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Status<select name="status">{% for s in ENQ %}<option value="{{ s }}" {{ 'selected' if s==e.status }}>{{ s }}</option>{% endfor %}</select></label><label>Note<input name="note" maxlength="300"></label><button class="btn" type="submit">Update</button></form></td></tr>
+        {% else %}<tr><td colspan="4">No enquiries yet.</td></tr>{% endfor %}
+        </tbody></table></div>
+      {% elif view == 'applications' %}
+        <h1>Trainer applications</h1>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">Applicant</th><th scope="col">Skill</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Review</th></tr></thead><tbody>
+        {% for a in rows %}<tr><td>{{ a.full_name }}</td><td>{{ a.skill_text }}</td><td>{{ a.category }}</td><td><span class="status-badge {{ a.status }}">{{ a.status }}</span></td><td><a href="{{ url_for('admin.application', i=a.id) }}">Open application</a></td></tr>{% else %}<tr><td colspan="5">No applications yet.</td></tr>{% endfor %}
+        </tbody></table></div>
+      {% elif view == 'application' %}
+        <h1>{{ a.full_name }}</h1>
+        <p><span class="status-badge {{ a.status }}">{{ a.status }}</span> {{ a.email }}, {{ a.phone }}<br>Category: {{ a.category }}. Skill: {{ a.skill_text }}</p>
+        <section class="admin-form-section"><h2>Experience</h2><p>{{ a.experience }}</p></section>
+        <section class="admin-form-section"><h2>Review audit records</h2>{% for c in checks %}<p>{{ c.created_at }}: {{ c.check_type }} {{ c.result }} {{ c.notes or '' }}</p>{% else %}<p>None yet.</p>{% endfor %}</section>
+        {% if a.status in ('pending','under_review') %}
+          <section class="admin-form-section"><h2>Review notes</h2><form method="post" action="{{ url_for('admin.save_review', i=a.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Notes<textarea name="notes" rows="3" maxlength="1000">{{ a.review_notes or '' }}</textarea></label><button class="btn ghost" type="submit">Save notes and mark under review</button></form></section>
+          <section class="admin-form-section"><h2>Final decision</h2><form method="post" action="{{ url_for('admin.decision', i=a.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Decision notes<textarea name="notes" rows="3" maxlength="1000">{{ a.review_notes or '' }}</textarea></label><div class="acts"><button class="btn" name="decision" value="approved">Approve</button><button class="btn ghost" name="decision" value="rejected">Reject</button></div></form></section>
+        {% else %}<p class="note">Decided. Notes: {{ a.review_notes or 'none' }}</p>{% endif %}
+        {% if profile %}
+          <section class="admin-form-section"><h2>Public trainer profile</h2><form method="post" action="{{ url_for('admin.update_trainer', i=profile.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Display name<input name="display_name" value="{{ profile.display_name }}" required maxlength="100"></label><label>Public biography<textarea name="bio" maxlength="1000">{{ profile.bio }}</textarea></label><label>City<input name="city" value="{{ profile.city }}" maxlength="100" required></label><label>Trainer status<select name="status"><option value="active" {{ 'selected' if profile.status=='active' }}>Active</option><option value="suspended" {{ 'selected' if profile.status=='suspended' }}>Suspended</option></select></label><label class="consent-label"><input type="checkbox" name="public_consent" {{ 'checked' if profile.public_consent }} class="input-compact"> Explicit consent and admin approval to publish this profile</label><button class="btn" type="submit">Save profile</button></form></section>
+          <section class="admin-form-section"><h2>Assigned public skills</h2>{% for x in assignments %}<div class="card"><p>{{ x.title }} — {{ x.format }}</p><form method="post" action="{{ url_for('admin.remove_skill', i=profile.id, si=x.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost" type="submit">Remove</button></form></div>{% else %}<p>No skills assigned.</p>{% endfor %}<form method="post" action="{{ url_for('admin.assign_skill', i=profile.id) }}"><label>Skill<select name="skill_id">{% for x in skills %}<option value="{{ x.id }}">{{ x.title }}</option>{% endfor %}</select></label><label>Format<select name="format">{% for x in formats %}<option value="{{ x }}">{{ x }}</option>{% endfor %}</select></label><button class="btn" type="submit">Assign skill</button></form></section>
+        {% endif %}
+      {% elif view == 'catalog' %}
+        <h1>Catalogue</h1>
+        <section class="admin-form-section"><h2>Categories</h2>{% for c in cats %}<p>{{ c.name }}</p>{% endfor %}<form method="post" action="{{ url_for('admin.add_category') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><label>New category<input name="name" required></label><label>Description<input name="blurb"></label><button class="btn" type="submit">Add category</button></form></section>
+        <section class="admin-form-section"><h2>Skills</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">Skill</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody>{% for s in skills %}<tr><td>{{ s.title }}</td><td>{{ s.cat }}</td><td><span class="status-badge {{ s.status }}">{{ s.status }}</span></td><td><form method="post" action="{{ url_for('admin.toggle_skill', i=s.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost" type="submit">{{ 'Archive' if s.status=='published' else 'Publish' }}</button></form></td></tr>{% endfor %}</tbody></table></div></section>
+        <section class="admin-form-section"><h2>Add a skill</h2><form method="post" action="{{ url_for('admin.add_skill') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Title<input name="title" required></label><label>Category<select name="category_id">{% for c in cats %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label><label>Level<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Formats<span><input type="checkbox" name="formats" value="Home" checked class="input-compact"> Home <input type="checkbox" name="formats" value="Online" class="input-compact"> Online</span></label><label>Summary<input name="summary"></label><label>Outcomes (one per line)<textarea name="outcomes" rows="3"></textarea></label><label>Prerequisites<input name="prerequisites" value="None"></label><label>Typical total learning hours (minimum)<input name="duration_hours_min" type="number" min="0.1" step="0.1"></label><label>Typical total learning hours (maximum)<input name="duration_hours_max" type="number" min="0.1" step="0.1"></label><button class="btn" type="submit">Add skill</button></form></section>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

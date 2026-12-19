@@ -1,0 +1,272 @@
+{
+ "cats": [
+  {
+   "slug": "technology",
+   "name": "Technology & Computers",
+   "blurb": "Use computers confidently, from everyday tools to first steps in coding."
+  },
+  {
+   "slug": "creative",
+   "name": "Creative & Design",
+   "blurb": "Draw, design, edit and make things people want to look at."
+  },
+  {
+   "slug": "life-skills",
+   "name": "Practical Life Skills",
+   "blurb": "Cooking, repairs, organisation and other skills for running your own life."
+  },
+  {
+   "slug": "communication",
+   "name": "Communication & Languages",
+   "blurb": "Speak, write and present clearly in the languages you need."
+  },
+  {
+   "slug": "business",
+   "name": "Entrepreneurship & Business",
+   "blurb": "Turn an idea into something that earns, and learn how to run it."
+  },
+  {
+   "slug": "science",
+   "name": "Science & Experiments",
+   "blurb": "Hands-on experiments that explain how the world works."
+  },
+  {
+   "slug": "finance",
+   "name": "Financial Literacy",
+   "blurb": "Budgeting, saving and understanding money decisions."
+  }
+ ],
+ "skills": [
+  {
+   "id": "computer-basics",
+   "cat": "technology",
+   "title": "Computer basics",
+   "level": "Beginner",
+   "format": [
+    "Home",
+    "Online"
+   ],
+   "summary": "Files, internet, email and everyday software.",
+   "outcomes": [
+    "Manage files and folders",
+    "Use email and web safely",
+    "Write and format a document"
+   ],
+   "prereq": "None"
+  },
+  {
+   "id": "intro-python",
+   "cat": "technology",
+   "title": "Introduction to Python",
+   "level": "Beginner",
+   "format": [
+    "Home",
+    "Online"
+   ],
+   "summary": "Write your first programs and understand how code works.",
+   "outcomes": [
+    "Write programs with variables and loops",
+    "Read and fix simple errors",
+    "Build one small project"
+   ],
+   "prereq": "Basic computer use"
+  },
+  {
+   "id": "graphic-design",
+   "cat": "creative",
+   "title": "Graphic design fundamentals",
+   "level": "Beginner",
+   "format": [
+    "Home",
+    "Online"
+   ],
+   "summary": "Layout, colour and type for posters and social posts.",
+   "outcomes": [
+    "Apply colour and typography rules",
+    "Design a poster",
+    "Export files for print and web"
+   ],
+   "prereq": "None"
+  },
+  {
+   "id": "sketching",
+   "cat": "creative",
+   "title": "Sketching and drawing",
+   "level": "Beginner",
+   "format": [
+    "Home"
+   ],
+   "summary": "Observation, shading and composition with pencil.",
+   "outcomes": [
+    "Draw from observation",
+    "Shade form and light",
+    "Complete a portfolio sheet"
+   ],
+   "prereq": "None"
+  },
+  {
+   "id": "home-cooking",
+   "cat": "life-skills",
+   "title": "Everyday home cooking",
+   "level": "Beginner",
+   "format": [
+    "Home"
+   ],
+   "summary": "Planning and cooking balanced meals safely.",
+   "outcomes": [
+    "Use knives and stove safely",
+    "Cook five core dishes",
+    "Plan a weekly menu"
+   ],
+   "prereq": "None"
+  },
+  {
+   "id": "basic-repairs",
+   "cat": "life-skills",
+   "title": "Basic home repairs",
+   "level": "Beginner",
+   "format": [
+    "Home"
+   ],
+   "summary": "Fix common household problems with simple tools.",
+   "outcomes": [
+    "Choose the right tools",
+    "Fix leaks, hinges and fittings",
+    "Know when to call a professional"
+   ],
+   "prereq": "None"
+  },
+  {
+   "id": "spoken-english",
+   "cat": "communication",
+   "title": "Spoken English",
+   "level": "Beginner",
+   "format": [
+    "Home",
+    "Online"
+   ],
+   "summary": "Build fluency and confidence in conversation.",
+   "outcomes": [
+    "Hold everyday conversations",
+    "Improve pronunciation",
+    "Introduce yourself in interviews"
+   ],
+   "prereq": "Basic reading ability"
+  },
+  {
+   "id": "public-speaking",
+   "cat": "communication",
+   "title": "Public speaking",
+   "level": "Intermediate",
+   "format": [
+    "Home",
+    "Online"
+   ],
+   "summary": "Structure and deliver talks with confidence.",
+   "outcomes": [
+    "Structure a short talk",
+    "Control pace and nerves",
+    "Deliver a 5-minute presentation"
+   ],
+   "prereq": "Comfort in one language"
+  },
+  {
+   "id": "business-basics",
+   "cat": "business",
+   "title": "Starting a small business",
+   "level": "Beginner",
+   "format": [
+    "Home",
+    "Online"
+   ],
+   "summary": "Test an idea, price it and find first customers.",
+   "outcomes": [
+    "Validate an idea cheaply",
+    "Set a price",
+    "Write a one-page plan"
+   ],
+   "prereq": "None"
+  },
+  {
+   "id": "marketing-basics",
+   "cat": "business",
+   "title": "Marketing for small businesses",
+   "level": "Intermediate",
+   "format": [
+    "Online"
+   ],
+   "summary": "Reach customers with simple, low-cost channels.",
+   "outcomes": [
+    "Define a target customer",
+    "Plan a month of content",
+    "Track what works"
+   ],
+   "prereq": "A business or idea"
+  },
+  {
+   "id": "home-science",
+   "cat": "science",
+   "title": "Home science experiments",
+   "level": "Beginner",
+   "format": [
+    "Home"
+   ],
+   "summary": "Safe experiments using household materials.",
+   "outcomes": [
+    "Run and record an experiment",
+    "Form and test a hypothesis",
+    "Explain results in plain words"
+   ],
+   "prereq": "None"
+  },
+  {
+   "id": "electronics-intro",
+   "cat": "science",
+   "title": "Electronics for beginners",
+   "level": "Intermediate",
+   "format": [
+    "Home"
+   ],
+   "summary": "Circuits, components and a first working project.",
+   "outcomes": [
+    "Read a simple circuit diagram",
+    "Build a working circuit",
+    "Use a multimeter"
+   ],
+   "prereq": "Basic arithmetic"
+  },
+  {
+   "id": "budgeting",
+   "cat": "finance",
+   "title": "Personal budgeting",
+   "level": "Beginner",
+   "format": [
+    "Home",
+    "Online"
+   ],
+   "summary": "Track money and build a budget that works.",
+   "outcomes": [
+    "Track income and spending",
+    "Build a monthly budget",
+    "Set a savings goal"
+   ],
+   "prereq": "None"
+  },
+  {
+   "id": "investing-intro",
+   "cat": "finance",
+   "title": "Introduction to saving and investing",
+   "level": "Intermediate",
+   "format": [
+    "Online"
+   ],
+   "summary": "How savings, interest and risk work.",
+   "outcomes": [
+    "Explain interest and inflation",
+    "Compare savings options",
+    "Spot common scams"
+   ],
+   "prereq": "Basic arithmetic"
+  }
+ ]
+}
