@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="682" viewBox="0 0 2048 682" role="img" aria-labelledby="title desc">
+<title id="title">SkillGrah — Skills at Your Home</title>
+<desc id="desc">SkillGrah logo with a purple house and open book symbol, golden rays, and the tagline Skills at Your Home on a white background.</desc>
+<rect width="2048" height="682" fill="#ffffff"/>
+<g fill="none" stroke="#9561cf" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M577 303 669 241 Q680 232 692 241 L773 298"/>
+  <path d="M579 302 582 402 Q583 412 596 412 L662 412"/>
+</g>
+<g stroke="#f4d45d" stroke-width="12" stroke-linecap="round">
+  <path d="M653 302 661 316"/>
+  <path d="M687 290 687 311"/>
+  <path d="M720 302 710 317"/>
+</g>
+<path d="M635 341 Q660 326 686 343 Q711 326 739 341 L739 385 Q712 374 687 398 Q662 377 635 386 Z" fill="#9a68d2"/>
+<path d="M687 343 687 397" fill="none" stroke="#8d59c8" stroke-width="6" stroke-linecap="round"/>
+<text x="807" y="397" fill="#15132f" font-family="Arial, Helvetica, sans-serif" font-size="166" font-weight="700" letter-spacing="-5">SkillGrah</text>
+<g fill="#c8c4dc">
+  <rect x="615" y="458" width="102" height="12" rx="6"/>
+  <rect x="1344" y="458" width="104" height="12" rx="6"/>
+</g>
+<text x="1024" y="479" text-anchor="middle" fill="#88869d" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="400" letter-spacing="8">Skills at Your Home</text>
+</svg>

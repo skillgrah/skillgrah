@@ -1,4 +1,4 @@
-![Skillgrah — Skills at Your Home](assets/skillgrah-banner.webp)
+![SkillGrah — Skills at Your Home](assets/skillgrah-banner.svg)
 
 # Skillgrah
 
