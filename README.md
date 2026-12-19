@@ -27,15 +27,9 @@ Starting in **Indore, Madhya Pradesh, India**, our aim is to make useful, real-w
 
 We are developing Skillgrah step by step: understanding learner needs, building a reliable trainer network, and creating a platform focused on accessibility, trust and practical outcomes.
 
-## Project repositories
+## Public links
 
-| Repository | Purpose |
-|---|---|
-| [skillgrah-core](https://github.com/skillgrah/skillgrah-core) | Central project and coordination |
-| [skillgrah-foundation](https://github.com/skillgrah/skillgrah-foundation) | Business foundations, policies and planning |
-| [skillgrah-platform](https://github.com/skillgrah/skillgrah-platform) | Platform and application development |
-| [skillgrah-brand](https://github.com/skillgrah/skillgrah-brand) | Brand identity and creative resources |
-| [skillgrah.github.io](https://github.com/skillgrah/skillgrah.github.io) | Public website |
+- [Skillgrah website](https://skillgrah.github.io/)
 
 ## Location
 
